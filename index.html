@@ -4,27 +4,138 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#17150F;color:#F3EDE0;font-family:Inter,system-ui,sans-serif}
-main{max-width:1080px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:48px}
-h1,h2,h3,.big,.n,.yr{font-family:'Space Grotesk',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#17150F;color:#F3EDE0;font-family:Inter,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,.big,.n,.yr,.ybig{font-family:'Space Grotesk',sans-serif}
 .eyebrow{font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#E8A33D;font-weight:600}
-h1{margin:12px 0;font-size:clamp(44px,8vw,76px);line-height:1.02}h2{margin:0 0 16px;font-size:32px}h3{margin:0 0 12px;font-size:24px}
+h1{margin:12px 0;font-size:clamp(44px,8vw,76px);line-height:1.02}
+h2{margin:0 0 16px;font-size:32px}h3{margin:0 0 12px;font-size:24px}
 .lede{margin:0;font-size:21px;line-height:1.5;color:#C9C0AE;max-width:860px}
-.grid4,.grid3,.grid2,.tl{display:grid;gap:16px}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.grid4,.grid3,.grid2{display:grid;gap:16px}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{background:#221F17;border-radius:14px;padding:22px}.out{border:1px solid #34302A;border-radius:14px;padding:22px}
-.big{font-size:40px;font-weight:700;color:#E8A33D}.mut{color:#C9C0AE;font-size:15px;line-height:1.4}.lab{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#A99F8B}
-.art{display:grid;grid-template-columns:48px minmax(0,1fr) 140px 140px;align-items:center;gap:12px;padding:16px 20px;background:#221F17;border-radius:12px;margin-bottom:8px}
+.big{font-size:40px;font-weight:700;color:#E8A33D;font-variant-numeric:tabular-nums}
+.mut{color:#C9C0AE;font-size:15px;line-height:1.4}.lab{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#A99F8B}
+.art{position:relative;overflow:hidden;display:grid;grid-template-columns:48px minmax(0,1fr) 140px 140px;align-items:center;gap:12px;padding:16px 20px;background:#221F17;border-radius:12px;margin-bottom:8px;transition:transform .2s,background .2s}
+.art:hover{transform:translateX(6px);background:#2A261C}
+.art .bar{position:absolute;left:0;bottom:0;height:3px;background:#E8A33D;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.art.on .bar{width:var(--w)}
 .art .n{font-size:28px;font-weight:700;color:#E8A33D}.art b{font-size:22px;display:block}.art small{color:#A99F8B;font-size:14px}.art .v{font-size:19px;font-weight:600}
-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}li{display:flex;gap:14px;align-items:baseline}li .n{color:#E8A33D;font-weight:700;width:18px}li b{display:block;font-size:18px}li small{color:#A99F8B;font-size:14px}
-.row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #34302A}.yr{font-size:22px;font-weight:700;color:#E8A33D}.row b{display:block;font-size:17px}.row small{color:#A99F8B;font-size:14px}
-.foot{font-size:14px;color:#8C8372}p.note{margin:12px 0 0;font-size:14px;color:#C9C0AE}
-@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2,.tl{grid-template-columns:1fr}.art{grid-template-columns:36px minmax(0,1fr) 90px}.art .hide{display:none}}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+li{display:flex;gap:14px;align-items:baseline}li .n{color:#E8A33D;font-weight:700;width:18px}li b{display:block;font-size:18px}li small{color:#A99F8B;font-size:14px}
+.note{margin:12px 0 0;font-size:14px;color:#C9C0AE}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin;position:relative}
+.pill{flex:0 0 auto;font:600 16px 'Space Grotesk',sans-serif;color:#C9C0AE;background:#221F17;border:1px solid #34302A;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;transition:background .2s,color .2s}
+.pill:hover{color:#F3EDE0}.pill[aria-selected=true]{background:#E8A33D;color:#17150F;border-color:#E8A33D}
+.stage{position:relative;background:#221F17;border-radius:18px;padding:40px;min-height:260px;overflow:hidden}
+.stage .glow{position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,transparent 65%);opacity:.35;transition:background .6s}
+.ybig{font-size:clamp(64px,12vw,120px);font-weight:700;line-height:1;color:var(--c);transition:color .6s}
+.ywho{font-size:30px;font-weight:600;margin:12px 0 6px}.ynote{font-size:18px;color:#C9C0AE}
+.swap{animation:swap .5s ease}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ctrl{display:flex;gap:10px;margin-top:28px;position:relative}
+.btn{font:600 15px Inter,sans-serif;color:#F3EDE0;background:transparent;border:1px solid #4A443A;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:#E8A33D;color:#E8A33D}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--c);width:0}
+.prog.run{animation:prog 5s linear forwards}@keyframes prog{to{width:100%}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.on{opacity:1;transform:none}
+.foot{font-size:14px;color:#8C8372}
+@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2{grid-template-columns:1fr}.art{grid-template-columns:36px minmax(0,1fr) 90px}.art .hide{display:none}.stage{padding:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body><main>
-<header><div class="eyebrow">Spotify Wrapped, 2012 to 2026</div><h1>Mitch's Listening Recap</h1><p class="lede">From Otis Redding to Susto Stringband. Fourteen years of soul, jam bands, bluegrass and a whole lot of Grateful Dead.</p></header>
-<section class="grid4"><div class="card"><div class="big">43,582</div><div class="mut">minutes listened, top 6% of listeners</div></div><div class="card"><div class="big">1,859</div><div class="mut">artists, 346 of them new</div></div><div class="card"><div class="big">375</div><div class="mut">genres</div></div><div class="card"><div class="big">42</div><div class="mut">albums and 91 playlists</div></div></section>
-<section><h2>2026 top artists</h2><div class="art"><div class="n">1</div><div><b>Jimmy Buffett</b><small>Top song: Honey Do</small></div><div><div class="lab">Top fan</div><div class="v">0.05%</div></div><div class="hide"><div class="lab">Global fan #</div><div class="v">9,614</div></div></div><div class="art"><div class="n">2</div><div><b>Susto</b><small>Top song: Rooster</small></div><div><div class="lab">Top fan</div><div class="v">0.05%</div></div><div class="hide"><div class="lab">Global fan #</div><div class="v">805</div></div></div><div class="art"><div class="n">3</div><div><b>Widespread Panic</b><small>Top song: Hatfield</small></div><div><div class="lab">Top fan</div><div class="v">0.7%</div></div><div class="hide"><div class="lab">Global fan #</div><div class="v">10,169</div></div></div><div class="art"><div class="n">4</div><div><b>Billy Strings</b><small>Top song: John Deere Tractor</small></div><div><div class="lab">Top fan</div><div class="v">0.7%</div></div><div class="hide"><div class="lab">Global fan #</div><div class="v">68,203</div></div></div><div class="art"><div class="n">5</div><div><b>Grateful Dead</b><small>Top song: New Speedway Boogie</small></div><div><div class="lab">Top fan</div><div class="v">1%</div></div><div class="hide"><div class="lab">Global fan #</div><div class="v">128,559</div></div></div></section>
-<section class="grid2"><div class="card"><h3>Top songs</h3><ul><li><span class="n">1</span><div><b>Rooster</b><small>Susto, Holler Choir, Susto Stringband</small></div></li><li><span class="n">2</span><div><b>Friends, Lovers, Ex-Lovers: Whatever</b><small>Susto, Holler Choir, Susto Stringband</small></div></li><li><span class="n">3</span><div><b>Mt. Caroline</b><small>Susto, Holler Choir, Susto Stringband</small></div></li><li><span class="n">4</span><div><b>Acid Boys</b><small>Susto, Holler Choir, Susto Stringband</small></div></li><li><span class="n">5</span><div><b>Rollin&#x27; And Tumblin&#x27;</b><small>Muddy Waters</small></div></li></ul><p class="note">Rooster: 66 plays. Friends, Lovers: 17 plays in one day.</p></div><div class="card"><h3>Top albums</h3><ul><li><span class="n">1</span><div><b>Susto Stringband (Volume 1)</b><small>Susto, Holler Choir, Susto Stringband</small></div></li><li><span class="n">2</span><div><b>A-1-A</b><small>Jimmy Buffett</small></div></li><li><span class="n">3</span><div><b>After The Rain</b><small>Muddy Waters</small></div></li><li><span class="n">4</span><div><b>Highway Prayers</b><small>Billy Strings</small></div></li><li><span class="n">5</span><div><b>Banana Wind</b><small>Jimmy Buffett</small></div></li></ul><p class="note">Top genres: Jam Band, Newgrass, Boogie-Woogie, Memphis Soul, Classic Rock.</p></div></section>
-<section><h2>The timeline</h2><div class="tl"><div class="row"><div class="yr">2012</div><div><b>Otis Redding</b><small>First year. 1,556 minutes, your biggest Otis year</small></div></div><div class="row"><div class="yr">2013</div><div><b>Portugal. The Man</b><small>In the Mountain in the Cloud, 886 minutes</small></div></div><div class="row"><div class="yr">2014</div><div><b>Sturgill Simpson</b><small>Started listening, 134 plays</small></div></div><div class="row"><div class="yr">2015</div><div><b>Van Morrison</b><small>83 songs played</small></div></div><div class="row"><div class="yr">2016</div><div><b>Grateful Dead</b><small>Reckoning (Live), played 38 times</small></div></div><div class="row"><div class="yr">2017</div><div><b>Susto</b><small>Found them. 1,007 plays since</small></div></div><div class="row"><div class="yr">2018</div><div><b>Greensky Bluegrass</b><small>Biggest Greensky year, 1,036 minutes</small></div></div><div class="row"><div class="yr">2019</div><div><b>Grateful Dead</b><small>Complete Road Trips, 2,928 plays since</small></div></div><div class="row"><div class="yr">2020</div><div><b>Circles Around The Sun</b><small>Gilbert&#x27;s Groove, 187 minutes</small></div></div><div class="row"><div class="yr">2021</div><div><b>Greensky Bluegrass</b><small>71 songs played</small></div></div><div class="row"><div class="yr">2022</div><div><b>Grateful Dead</b><small>Complete Live Rarities Collection, 68 plays</small></div></div><div class="row"><div class="yr">2023</div><div><b>Grateful Dead</b><small>Bird Song, 284 minutes</small></div></div><div class="row"><div class="yr">2024</div><div><b>Yonder Mountain String Band</b><small>Biggest Yonder year, 758 minutes</small></div></div><div class="row"><div class="yr">2025</div><div><b>Billy Strings</b><small>Highway Prayers, 917 minutes</small></div></div><div class="row"><div class="yr">2026</div><div><b>Jimmy Buffett and Susto</b><small>Buffett #1 artist, Susto owns the top 4 songs</small></div></div></div></section>
-<section class="grid3"><div class="out"><div class="lab">Listening age</div><b>72, up from 69</b><div class="mut">Mostly early 70s music</div></div><div class="out"><div class="lab">Listening place</div><b>An open field with no service</b><div class="mut">Mississippi, JJ Grey and Mofro</div></div><div class="out"><div class="lab">Audio twin</div><b>Near Ottawa, Canada</b><div class="mut">23 shared top artists, Little Feat to Parcels</div></div></section>
-<div class="foot">First song of 2026: All I Ever Need Is You, Sierra Hull, January 1 at 10:08 AM. Sound status: Single, with 346 new artists.</div>
-</main></body></html>
+
+<header class="reveal"><div class="eyebrow">Spotify Wrapped, 2012 to 2026</div><h1>Mitch's Listening Recap</h1><p class="lede">From Otis Redding to Susto Stringband. Fourteen years of soul, jam bands, bluegrass and a whole lot of Grateful Dead.</p></header>
+
+<section class="grid4 reveal">
+<div class="card"><div class="big" data-count="43582">0</div><div class="mut">minutes listened, top 6% of listeners</div></div>
+<div class="card"><div class="big" data-count="1859">0</div><div class="mut">artists, 346 of them new</div></div>
+<div class="card"><div class="big" data-count="375">0</div><div class="mut">genres</div></div>
+<div class="card"><div class="big" data-count="42">0</div><div class="mut">albums and 91 playlists</div></div>
+</section>
+
+<section class="reveal" id="artists"><h2>2026 top artists</h2><div id="artlist"></div>
+<p class="note">The gold line shows how deep in the fan base you are. Fuller means a higher fan ranking.</p></section>
+
+<section class="grid2 reveal">
+<div class="card"><h3>Top songs</h3><ul id="songs"></ul><p class="note">Rooster: 66 plays. Friends, Lovers: 17 plays in one day.</p></div>
+<div class="card"><h3>Top albums</h3><ul id="albums"></ul><p class="note">Top genres: Jam Band, Newgrass, Boogie-Woogie, Memphis Soul, Classic Rock.</p></div>
+</section>
+
+<section class="reveal" id="timeline"><h2>The timeline</h2>
+<div class="pills" role="tablist" aria-label="Choose a year" id="pills"></div>
+<div class="stage" id="stage" role="tabpanel" aria-live="polite">
+<div class="glow"></div>
+<div id="ycard"><div class="ybig" id="yyear"></div><div class="ywho" id="ywho"></div><div class="ynote" id="ynote"></div></div>
+<div class="ctrl"><button class="btn" id="prev" aria-label="Previous year">Previous</button><button class="btn" id="play">Pause</button><button class="btn" id="next" aria-label="Next year">Next</button></div>
+<div class="prog" id="prog"></div>
+</div></section>
+
+<section class="grid3 reveal">
+<div class="out"><div class="lab">Listening age</div><b>72, up from 69</b><div class="mut">Mostly early 70s music</div></div>
+<div class="out"><div class="lab">Listening place</div><b>An open field with no service</b><div class="mut">Mississippi, JJ Grey and Mofro</div></div>
+<div class="out"><div class="lab">Audio twin</div><b>Near Ottawa, Canada</b><div class="mut">23 shared top artists, Little Feat to Parcels</div></div>
+</section>
+
+<div class="foot reveal">First song of 2026: All I Ever Need Is You, Sierra Hull, January 1 at 10:08 AM. Sound status: Single, with 346 new artists.</div>
+</main>
+<script>
+var S='Susto, Holler Choir, Susto Stringband';
+var artists=[['1','Jimmy Buffett','Honey Do','0.05%','9,614',99],['2','Susto','Rooster','0.05%','805',99],['3','Widespread Panic','Hatfield','0.7%','10,169',93],['4','Billy Strings','John Deere Tractor','0.7%','68,203',93],['5','Grateful Dead','New Speedway Boogie','1%','128,559',90]];
+var songs=[['Rooster',S],['Friends, Lovers, Ex-Lovers: Whatever',S],['Mt. Caroline',S],['Acid Boys',S],["Rollin' And Tumblin'",'Muddy Waters']];
+var albums=[['Susto Stringband (Volume 1)',S],['A-1-A','Jimmy Buffett'],['After The Rain','Muddy Waters'],['Highway Prayers','Billy Strings'],['Banana Wind','Jimmy Buffett']];
+var years=[
+['2012','Otis Redding','First year. 1,556 minutes, your biggest Otis year','#9DB4E0'],
+['2013','Portugal. The Man','In the Mountain in the Cloud, 886 minutes','#E07A5F'],
+['2014','Sturgill Simpson','Started listening, 134 plays','#A8C97F'],
+['2015','Van Morrison','83 songs played','#9DB4E0'],
+['2016','Grateful Dead','Reckoning (Live), played 38 times','#E07A5F'],
+['2017','Susto','Found them. 1,007 plays since','#A8C97F'],
+['2018','Greensky Bluegrass','Biggest Greensky year, 1,036 minutes','#9DB4E0'],
+['2019','Grateful Dead','Complete Road Trips, 2,928 plays since','#E07A5F'],
+['2020','Circles Around The Sun',"Gilbert's Groove, 187 minutes",'#A8C97F'],
+['2021','Greensky Bluegrass','71 songs played','#9DB4E0'],
+['2022','Grateful Dead','Complete Live Rarities Collection, 68 plays','#E07A5F'],
+['2023','Grateful Dead','Bird Song, 284 minutes','#A8C97F'],
+['2024','Yonder Mountain String Band','Biggest Yonder year, 758 minutes','#9DB4E0'],
+['2025','Billy Strings','Highway Prayers, 917 minutes','#E07A5F'],
+['2026','Jimmy Buffett and Susto','Buffett is your #1 artist. Susto owns your top 4 songs','#E8A33D']];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var al=document.getElementById('artlist');
+artists.forEach(function(a){var r=el('div','art');r.style.setProperty('--w',a[5]+'%');
+var d=el('div');d.appendChild(el('b',null,a[1]));d.appendChild(el('small',null,'Top song: '+a[2]));
+var p=el('div');p.appendChild(el('div','lab','Top fan'));p.appendChild(el('div','v',a[3]));
+var f=el('div','hide');f.appendChild(el('div','lab','Global fan #'));f.appendChild(el('div','v',a[4]));
+r.appendChild(el('div','n',a[0]));r.appendChild(d);r.appendChild(p);r.appendChild(f);r.appendChild(el('div','bar'));al.appendChild(r)});
+function list(id,arr){var u=document.getElementById(id);arr.forEach(function(s,i){var li=el('li');li.appendChild(el('span','n',String(i+1)));var d=el('div');d.appendChild(el('b',null,s[0]));d.appendChild(el('small',null,s[1]));li.appendChild(d);u.appendChild(li)})}
+list('songs',songs);list('albums',albums);
+
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(e){var t=+e.dataset.count;if(reduce){e.textContent=t.toLocaleString();return}var s=null;
+function step(ts){if(!s)s=ts;var k=Math.min((ts-s)/1600,1);k=1-Math.pow(1-k,3);e.textContent=Math.round(t*k).toLocaleString();if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target;t.classList.add('on');
+t.querySelectorAll('[data-count]').forEach(countUp);
+t.querySelectorAll('.art').forEach(function(a,i){setTimeout(function(){a.classList.add('on')},i*150)});
+if(t.id==='timeline'&&!started){started=true;startAuto()}
+io.unobserve(t)})},{threshold:.2});
+document.querySelectorAll('.reveal').forEach(function(s){io.observe(s)});
+
+var pills=document.getElementById('pills'),stage=document.getElementById('stage'),card=document.getElementById('ycard'),prog=document.getElementById('prog'),playBtn=document.getElementById('play');
+var cur=0,timer=null,playing=!reduce,started=false;
+years.forEach(function(y,i){var b=el('button','pill',y[0]);b.setAttribute('role','tab');b.onclick=function(){show(i);stopAuto()};pills.appendChild(b)});
+function show(i){cur=(i+years.length)%years.length;var y=years[cur];stage.style.setProperty('--c',y[3]);
+document.getElementById('yyear').textContent=y[0];document.getElementById('ywho').textContent=y[1];document.getElementById('ynote').textContent=y[2];
+card.classList.remove('swap');void card.offsetWidth;card.classList.add('swap');
+[].forEach.call(pills.children,function(p,j){p.setAttribute('aria-selected',j===cur?'true':'false')});
+var a=pills.children[cur];pills.scrollTo({left:a.offsetLeft-pills.clientWidth/2+a.clientWidth/2,behavior:reduce?'auto':'smooth'});
+prog.classList.remove('run');if(playing){void prog.offsetWidth;prog.classList.add('run')}}
+function startAuto(){if(!playing){playBtn.textContent='Play';return}clearInterval(timer);show(cur);timer=setInterval(function(){show(cur+1)},5000);playBtn.textContent='Pause'}
+function stopAuto(){playing=false;clearInterval(timer);prog.classList.remove('run');playBtn.textContent='Play'}
+playBtn.onclick=function(){if(playing)stopAuto();else{playing=true;startAuto()}};
+document.getElementById('prev').onclick=function(){stopAuto();show(cur-1)};
+document.getElementById('next').onclick=function(){stopAuto();show(cur+1)};
+stage.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){stopAuto();show(cur-1)}if(e.key==='ArrowRight'){stopAuto();show(cur+1)}});
+show(0);
+</script>
+</body></html>
